@@ -1,64 +1,54 @@
-/* NAVIGATION BAR */
+/* NAVIGATION BAR: solid background after scrolling */
 const navbar = document.getElementById('nav-fixed');
+const navbarHeightPx = 90;
 
-const navbarHeightPx = 90.594;
+function updateNavbar() {
+  navbar.classList.toggle('scrolled', window.scrollY > navbarHeightPx);
+}
+window.addEventListener('scroll', updateNavbar, { passive: true });
+updateNavbar();
 
-window.addEventListener('scroll', () => {
-  if (
-    document.body.scrollTop > navbarHeightPx ||
-    document.documentElement.scrollTop > navbarHeightPx
-  ) {
-    navbar.classList.add('scrolled');
-  } else {
-    navbar.classList.remove('scrolled');
-  }
+/* EXPERIENCE TABS (accessible: click, Enter/Space, arrow keys) */
+const tabs = Array.from(document.querySelectorAll('.wrapper_left [role="tab"]'));
+
+function selectTab(tab, moveFocus) {
+  tabs.forEach(t => {
+    const selected = t === tab;
+    t.classList.toggle('active', selected);
+    t.setAttribute('aria-selected', String(selected));
+    t.tabIndex = selected ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !selected;
+  });
+  if (moveFocus) tab.focus();
+}
+
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => selectTab(tab, false));
+  tab.addEventListener('keydown', e => {
+    let next = null;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+    if (e.key === 'Home') next = tabs[0];
+    if (e.key === 'End') next = tabs[tabs.length - 1];
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectTab(tab, false); return; }
+    if (next) { e.preventDefault(); selectTab(next, true); }
+  });
 });
 
-
-
-/* EXPERIENCE SHOW/HIDE DIVS */
-var li_elements = document.querySelectorAll(".wrapper_left ul li");
-var item_elements = document.querySelectorAll(".item");
-for (var i = 0; i < li_elements.length; i++) {
-  li_elements[i].addEventListener("click", function() {
-    li_elements.forEach(function(li) {
-      li.classList.remove("active");
-    });
-    this.classList.add("active");
-    var li_value = this.getAttribute("data-li");
-    item_elements.forEach(function(item) {
-      item.style.display = "none";
-    });
-    if (li_value == "experience1") {
-      document.querySelector("." + li_value).style.display = "block";
-    } else if (li_value == "experience2") {
-      document.querySelector("." + li_value).style.display = "block";
-    } else if (li_value == "experience3") {
-      document.querySelector("." + li_value).style.display = "block";
-    } else if (li_value == "experience4") {
-      document.querySelector("." + li_value).style.display = "block";
-    } else {
-      console.log("");
-    }
-  });
-}
-
 /* NAVIGATION BAR MOBILE */
-const hamburger = document.querySelector(".hamburger");
-const navMenu = document.querySelector(".nav-menu");
+const hamburger = document.querySelector('.hamburger');
+const navMenu = document.querySelector('.nav-menu');
 
-hamburger.addEventListener("click", mobileMenu);
-
-function mobileMenu() {
-    hamburger.classList.toggle("active");
-    navMenu.classList.toggle("active");
+function setMenu(open) {
+  hamburger.classList.toggle('active', open);
+  navMenu.classList.toggle('active', open);
+  hamburger.setAttribute('aria-expanded', String(open));
+  hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
 }
 
-const navLink = document.querySelectorAll(".nav-link");
+hamburger.addEventListener('click', () => setMenu(!navMenu.classList.contains('active')));
+document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-navLink.forEach(n => n.addEventListener("click", closeMenu));
-
-function closeMenu() {
-    hamburger.classList.remove("active");
-    navMenu.classList.remove("active");
-}
+/* FOOTER YEAR */
+document.getElementById('year').textContent = new Date().getFullYear();

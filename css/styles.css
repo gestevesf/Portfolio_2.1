@@ -1099,3 +1099,53 @@ footer p {
         font-size: 3.443rem;
     }
 }
+
+/* ===== Accessibility & refresh fixes (2026) ===== */
+
+/* Hamburger is now a real <button> */
+.hamburger {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+}
+
+/* Social links list */
+#contact ul.social {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#contact ul.social a {
+    display: inline-flex;
+    padding: 0.5rem;
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+[role="tab"]:focus-visible {
+    outline: 3px solid #2196F3;
+    outline-offset: 3px;
+}
+
+/* Hidden tab panels */
+.item[hidden] {
+    display: none !important;
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

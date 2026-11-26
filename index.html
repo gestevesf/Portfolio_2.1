@@ -3,41 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="author" content="Gonçalo Esteves Ferreira">
-  <meta name="description" content="Gonçalo Ferreira is a Web Developer in Zürich. Contact him here for frontend engineering and UX/UI Design help.">
+  <meta name="description" content="Gonçalo Ferreira — UX/UI designer and frontend developer in Zürich. A designer who codes: I design websites and build them too.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web Developer in Zürich | Gonçalo Ferreira</title>
+    <title>Gonçalo Ferreira — UX/UI Designer &amp; Frontend Developer in Zürich</title>
+    <meta property="og:title" content="Gonçalo Ferreira — Designer who codes">
+    <meta property="og:description" content="UX/UI designer and frontend developer in Zürich.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gestevesf.github.io/Portfolio_2.1/">
+    <meta property="og:image" content="https://gestevesf.github.io/Portfolio_2.1/img/fold-photo.jpg">
     <script src="https://kit.fontawesome.com/c5661217fe.js" crossorigin="anonymous"></script>
-    <link rel="stylesheet" type="text/css" href="../Portfolio_2.1/css/styles.css">
-    <link href="../Portfolio_2.1/img/favicon.ico" rel="shortcut icon">
-    <link href="https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="css/styles.css">
+    <link href="img/favicon.ico" rel="shortcut icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
         <nav id="nav-fixed">
-            <a href="index.html" class="logo">
-                <img class="logo-white" src="img/gf-logo-white@2x.png" alt="logo">
-                <img class="logo-blue" src="img/gf-logo-blue@2x.png" alt="logo">
+            <a href="index.html" class="logo" aria-label="Gonçalo Ferreira — home">
+                <img class="logo-white" src="img/gf-logo-white@2x.png" alt="">
+                <img class="logo-blue" src="img/gf-logo-blue@2x.png" alt="">
             </a>
-             <ul class="nav-menu">
+             <ul class="nav-menu" id="nav-menu">
                 <li class="nav-item">
-                    <a href="#about" class="nav-link" id="nav-link">about</a>
+                    <a href="#about" class="nav-link">about</a>
                 </li>
                 <li class="nav-item">
-                    <a href="#experience" class="nav-link" id="nav-link">experience</a>
+                    <a href="#experience" class="nav-link">experience</a>
                 </li>
                 <li class="nav-item">
-                    <a href="#work" class="nav-link" id="nav-link">work</a>
+                    <a href="#work" class="nav-link">work</a>
                 </li>
                 <li class="nav-item">
-                    <a href="#contact" class="nav-link" id="nav-link">contact</a>
+                    <a href="#contact" class="nav-link">contact</a>
                 </li>
             </ul>
-            <div class="hamburger">
+            <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
-            </div>
+            </button>
         </nav>
     </header>
     
@@ -46,22 +52,21 @@
                 <div class="intro-text col-left">
                     <h3>Hi, my name is</h3>
                     <h1>Gonçalo Ferreira</h1>
-                    <h3>Web Developer in Zürich</h3>
+                    <h3>Designer who codes — Zürich</h3>
                     <a class="btn" href="mailto:g.estevesferreira@gmail.com">Get in Touch</a>
                 </div>
                 <div class="col-right">
-                    <img src="../Portfolio_2.1/img/fold-photo.jpg" alt="Background-fold Image">
+                    <img src="img/fold-photo.jpg" alt="Portrait of Gonçalo Ferreira">
                 </div>
         </section>
 
         <section id="about" class="container">
             <h2>About Me</h2>
             <div class="about-text">
-                <p>I'm Gonçalo Ferreira, an empathetic UX Designer and Front-End Developer originally from Portugal, now based in Zurich, Switzerland. With a diverse background in pastry and customer service, I bring a unique perspective to digital design, blending creativity with technical expertise.</p>
-                <p>I spent seven years as a Pastry Chef before transitioning to the UX Design industry, where I studied with CareerFoundry, specializing in Front-End Web Development for Designers. My journey into coding deepened with a course from Codecademy, where I completed the Front-End Web Development path.</p>
-                <p>My experience in the kitchen honed my ability to manage the unexpected, adapt quickly, and maintain a meticulous attention to detail—skills that are invaluable in design. The creativity I used to craft new recipes now drives my approach to developing intuitive, human-centric digital products.</p>
-                <p>Since moving to Zurich in 2022, I've not only advanced my technical skills but also learned to speak German, all while working as a cook. I’m a dedicated, creative team player who thrives in dynamic environments and is always eager to share and explore new ideas.</p>
-                <p>I'm passionate about making a positive impact through design and look forward to applying my skills and experience to create digital experiences that are both functional and meaningful.</p>
+                <p>I'm Gonçalo — a Portuguese designer who codes, based in Zürich. I design websites and build them too, from the first sketch to the templates that run in production.</p>
+                <p>Since July 2025 I've been designing and developing client websites at <strong>Creants</strong>, a Swiss web agency. Many of them are online shops for craft and yarn retailers in Switzerland, Austria and France.</p>
+                <p>Before tech, I spent seven years as a pastry chef and cook in kitchens across Portugal, France, Germany, Thailand and Switzerland. The kitchen taught me to work fast under pressure, obsess over details and care about the person on the other end — which is most of what good UX is.</p>
+                <p>I retrained in UX/UI design with CareerFoundry and in front-end development with Codecademy. I speak Portuguese, English, German and Spanish.</p>
             </div>
         </section>
 
@@ -69,23 +74,35 @@
             <h2>Experience</h2>
             <div class="wrapper">
                 <div class="wrapper_left">
-                    <ul>
-                        <li data-li="experience1" class="active">
-                            <h4>UX/UI Design</h4>
+                    <ul role="tablist" aria-label="Experience">
+                        <li role="tab" id="tab-1" data-li="experience1" class="active" aria-selected="true" aria-controls="panel-1" tabindex="0">
+                            <h4>Creants</h4>
                         </li>
-                        <li data-li="experience2">
-                            <h4>Web Development</h4>
+                        <li role="tab" id="tab-2" data-li="experience2" aria-selected="false" aria-controls="panel-2" tabindex="-1">
+                            <h4>Les Lunes</h4>
                         </li>
-                        <li data-li="experience3">
-                            <h4>Kitchen & Pastry</h4>
+                        <li role="tab" id="tab-3" data-li="experience3" aria-selected="false" aria-controls="panel-3" tabindex="-1">
+                            <h4>Freelance</h4>
+                        </li>
+                        <li role="tab" id="tab-4" data-li="experience4" aria-selected="false" aria-controls="panel-4" tabindex="-1">
+                            <h4>Kitchen &amp; Pastry</h4>
                         </li>
                     </ul>
                 </div>
 
                 <div class="wrapper_right">
                     <div class="container">
-                        <div class="item experience1">
-                            <p>Les Lunes (Berlin, Germany)</p>
+                        <div class="item experience1" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+                            <p>Web Designer &amp; Developer · Creants, Birrwil · Jul 2025 – today</p>
+                            <ul>
+                                <li>Redesigned and maintain 14+ client websites, from small business sites to multilingual online shops.</li>
+                                <li>Design most projects end to end myself, and implement client-supplied designs faithfully when they come ready-made.</li>
+                                <li>Build custom templates and functions in the agency's in-house CMS (ColdFusion) and fix backend issues.</li>
+                                <li>Specialised in e-commerce for craft and yarn retailers in Switzerland, Austria and France.</li>
+                            </ul>
+                        </div>
+                        <div class="item experience2" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+                            <p>UX/UI Design · Les Lunes, Berlin</p>
                             <ul>
                                 <li>Conducted competitive analysis and user research that identified 3 key optimization areas, improving user flow efficiency by 20%.</li>
                                 <li>Collaborated with the Newsletter team to optimize email campaigns, resulting in higher click-through and conversion rates.</li>
@@ -94,28 +111,21 @@
                                 <li>Executed A/B testing that resulted in a 10% uplift in conversion rates for optimized features.</li>
                                 <li>Designed and analyzed brand awareness surveys, increasing brand recall by 9% among users and supporting strategic marketing adjustments.</li>
                             </ul>
-                            <p>Sneaker Help Project</p>
-                            <ul>
-                                <li>Applied a user-centered design process and mobile-first approach to design a responsive web app for releases and updates on the latest fashion trends.</li>
-                                <li>Conducted competitive analysis, user interviews, and user testing to identify opportunities, pain points, and potential design solutions.</li>
-                                <li>Developed 5 user personas, user flows, user journeys and site maps to visualize potential paths to provide accessible and useful experiences to users.</li>
-                                <li>Sketched and designed 40+ screens from Low to High-Fidelity, a style guide, and an interactive prototype based on the users’ feedback.</li>
-                            </ul>
                         </div>
-                        <div class="item experience2" style="display: none;">
-                            <p>Carlos Oliveira Sculptures (Óbidos, Portugal)</p>
+                        <div class="item experience3" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+                            <p>Web Design &amp; Development · Carlos Oliveira Sculptures, Óbidos</p>
                             <ul>
-                                <li>Re-designed and developed a modern, user-friendly website on the Fabrik platform, improving aesthetics and functionality to highlight the artist’s work.</li>
+                                <li>Re-designed and developed a modern, user-friendly website on the Fabrik platform, improving aesthetics and functionality to highlight the artist's work.</li>
                                 <li>Applied UX design principles, enhanced navigation, optimized images, and implemented SEO strategies to boost online engagement.</li>
                                 <li>Achieved a 75% increase in website viewings, leading to a significant rise in client inquiries and audience engagement.</li>
                             </ul>
                         </div>
-                        <div class="item experience3" style="display: none;">
-                            <p>Culinary Experience</p>
+                        <div class="item experience4" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+                            <p>Pastry Chef &amp; Cook · Portugal, France, Germany, Thailand, Switzerland</p>
                             <ul>
-                                <li>Worked as a cook and patissier in diverse kitchens across Portugal, France, Germany, and Switzerland, adapting to various culinary styles and high-pressure environments.</li>
-                                <li>Developed strong teamwork, creativity, and time management skills in fast-paced, multicultural settings.</li>
-                                <li>Specialized in creating unique pastry recipes, blending traditional techniques with innovative flavors.</li>
+                                <li>Seven years in professional kitchens, including Pastry Chef de Partie at Mrs. Robinson in Berlin.</li>
+                                <li>Worked in high-pressure, multicultural teams where timing, consistency and attention to detail decide everything.</li>
+                                <li>Created new pastry recipes, blending traditional techniques with innovative flavors.</li>
                             </ul>
                         </div>
                     </div>
@@ -125,9 +135,9 @@
 
         <section id="work" class="container">
             <h2>Work</h2>
-            <a href="https://carlosoliveiraescultor.com/" target="_blank" class="row project1">
+            <a href="https://carlosoliveiraescultor.com/" target="_blank" rel="noopener" class="row project1">
                 <div class="col-left">
-                    <img src="../Portfolio_2.1/img/co-project@2x.jpg" alt="">
+                    <img src="img/co-project@2x.jpg" alt="Carlos Oliveira sculptor website redesign">
                 </div>
                 <div class="col-right">
                     <h4>2023</h4>
@@ -136,9 +146,9 @@
                 </div>
             </a>
 
-            <a href="https://www.behance.net/gallery/211229175/Canteen-App-Website-Redesign" target="_blank" class="row project2">
+            <a href="https://www.behance.net/gallery/211229175/Canteen-App-Website-Redesign" target="_blank" rel="noopener" class="row project2">
                 <div class="col-left">
-                    <img src="../Portfolio_2.1/img/nk-project@2x.jpg" alt="">
+                    <img src="img/nk-project@2x.jpg" alt="Nœrd Kantine canteen app and website redesign">
                 </div>
                 <div class="col-right">
                     <h4>2024</h4>
@@ -147,9 +157,9 @@
                 </div>
             </a>
 
-            <a href="https://www.behance.net/gallery/127058069/Sneaker-Help" target="_blank" class="row project3">
+            <a href="https://www.behance.net/gallery/127058069/Sneaker-Help" target="_blank" rel="noopener" class="row project3">
                 <div class="col-left">
-                    <img src="../Portfolio_2.1/img/sh-project@2x.jpg" alt="">
+                    <img src="img/sh-project@2x.jpg" alt="Sneaker Help app screens">
                 </div>
                 <div class="col-right">
                     <h4>2022</h4>
@@ -163,29 +173,23 @@
     <footer>
         <div id="contact" class="container">
             <div class="col-left">
-                <h2>Need a Zürich Web Developer?</h2>
-                <br>
+                <h2>Need a designer who codes?</h2>
                 <h2>Let's work together.</h2>
                 <a href="mailto:g.estevesferreira@gmail.com" class="btn">Get in Touch</a>
             </div>
             <div class="col-right">
-                <ul>
-                    <a href="https://github.com/gestevesf" target="_blank">
-                        <li><i class="fa-brands fa-github"></i></li></a>
-                    <a href="https://twitter.com/GEstevesF" target="_blank">
-                        <li><i class="fa-brands fa-twitter"></i></li></a>
-                    <a href="https://www.linkedin.com/in/gestevesf/" target="_blank">
-                        <li><i class="fa-brands fa-linkedin-in"></i></li></a>
-                    <a href="https://www.behance.net/gestevesf" target="_blank">
-                        <li><i class="fa-brands fa-behance"></i></li></a>
-                    <a href="https://github.com/gestevesf/Codecademy/tree/main/Portfolio%20Site%202.0" target="_blank">
-                        <li><i class="fa-solid fa-code"></i></li></a>
+                <ul class="social">
+                    <li><a href="https://github.com/gestevesf" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+                    <li><a href="https://twitter.com/GEstevesF" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-twitter" aria-hidden="true"></i></a></li>
+                    <li><a href="https://www.linkedin.com/in/gestevesf/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+                    <li><a href="https://www.behance.net/gestevesf" target="_blank" rel="noopener" aria-label="Behance"><i class="fa-brands fa-behance" aria-hidden="true"></i></a></li>
+                    <li><a href="https://github.com/gestevesf/Portfolio_2.1" target="_blank" rel="noopener" aria-label="Source code of this site"><i class="fa-solid fa-code" aria-hidden="true"></i></a></li>
                 </ul>
             </div>
         </div>
-        <p>copyright 2024 - Gonçalo Ferreira</p>
+        <p>© <span id="year">2026</span> Gonçalo Ferreira</p>
     </footer>
 
-    <script src="../Portfolio_2.1/js/script.js"></script>
+    <script src="js/script.js"></script>
 </body>
 </html>
