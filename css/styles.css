@@ -351,7 +351,7 @@ nav a {
 
 .wrapper .wrapper_left ul li {
     margin-bottom: 24px;
-    /*border-radius: 3px;*/
+    border-radius: 8px;
     padding: 8px;
     position: relative;
     overflow: hidden;
