@@ -8,8 +8,22 @@ function updateNavbar() {
 window.addEventListener('scroll', updateNavbar, { passive: true });
 updateNavbar();
 
+/* STICKY BARS: the glass bars sit right under the header, whose height changes with the breakpoints */
+const siteHeader = document.querySelector('header');
+let barTop = 0;
+
+function setBarTop() {
+  barTop = (parseFloat(getComputedStyle(siteHeader).top) || 0) + siteHeader.offsetHeight + 8;
+  document.documentElement.style.setProperty('--bar-top', barTop + 'px');
+}
+setBarTop();
+if ('ResizeObserver' in window) new ResizeObserver(setBarTop).observe(siteHeader);
+else window.addEventListener('resize', setBarTop);
+
 /* EXPERIENCE TABS (accessible: click, Enter/Space, arrow keys) */
 const tabs = Array.from(document.querySelectorAll('.wrapper_left [role="tab"]'));
+const tabBar = document.querySelector('.wrapper_left');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function selectTab(tab, moveFocus) {
   tabs.forEach(t => {
@@ -19,7 +33,18 @@ function selectTab(tab, moveFocus) {
     t.tabIndex = selected ? 0 : -1;
     document.getElementById(t.getAttribute('aria-controls')).hidden = !selected;
   });
-  if (moveFocus) tab.focus();
+  if (moveFocus) tab.focus({ preventScroll: true });
+
+  // On small screens the bar scrolls sideways: centre the chosen tab
+  tabBar.scrollTo({
+    left: tab.offsetLeft - (tabBar.clientWidth - tab.offsetWidth) / 2,
+    behavior: reduceMotion ? 'auto' : 'smooth'
+  });
+
+  // If the bar is stuck under the header, start the new panel from its top
+  const wrapper = tabBar.parentElement;
+  const barStart = wrapper.getBoundingClientRect().top + wrapper.clientTop + parseFloat(getComputedStyle(wrapper).paddingTop);
+  if (barStart < barTop) window.scrollBy({ top: barStart - barTop, behavior: 'instant' });
 }
 
 tabs.forEach((tab, i) => {
@@ -52,3 +77,42 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(fals
 
 /* FOOTER YEAR */
 document.getElementById('year').textContent = new Date().getFullYear();
+
+/* SCROLL REVEAL: each section fades up once; skipped for visitors who prefer reduced motion */
+if (!reduceMotion && 'IntersectionObserver' in window) {
+  const revealItems = document.querySelectorAll(
+    '#about, #experience, #work, footer, ' +
+    '.cs-facts, .cs-section:not(#decisions), #decisions > h2, #decisions > p, .cs-decision, .cs-signoff'
+  );
+  const show = (item, animate) => {
+    revealer.unobserve(item);
+    if (!animate) {
+      item.style.transition = 'none';   // the base stylesheet animates everything
+      item.classList.remove('reveal', 'is-visible');
+      item.getBoundingClientRect();     // apply it before the jump is measured
+      item.style.transition = '';
+      return;
+    }
+    item.classList.add('is-visible');
+    item.addEventListener('transitionend', e => {
+      if (e.target === item && e.propertyName === 'transform') item.classList.remove('reveal', 'is-visible');
+    });
+  };
+  const revealer = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) show(entry.target, true); });
+  }, { rootMargin: '0px 0px -12% 0px' });
+
+  // A section you jump to is shown at once, so the jump lands in the right place
+  const showTarget = hash => {
+    const target = hash.length > 1 && document.getElementById(hash.slice(1));
+    if (!target) return;
+    revealItems.forEach(item => {
+      if (item.contains(target) || target.contains(item)) show(item, false);
+    });
+  };
+
+  revealItems.forEach(item => { item.classList.add('reveal'); revealer.observe(item); });
+  showTarget(location.hash);
+  document.querySelectorAll('a[href^="#"]').forEach(link =>
+    link.addEventListener('click', () => showTarget(link.getAttribute('href'))));
+}

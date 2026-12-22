@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Gonçalo Esteves Ferreira">
+    <meta name="description" content="Case study: how I redesigned and rebuilt the website of Gilles Kaufmann GmbH, a building company that moved from tiles to construction management. Design, German copy and front-end in 4 to 5 days.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gilles Kaufmann website redesign — Case study — Gonçalo Ferreira</title>
+    <meta property="og:title" content="Gilles Kaufmann website redesign — Case study">
+    <meta property="og:description" content="A building company moved from tiles to construction management. Its website hadn't. Design, copy and build in 4 to 5 days.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://gestevesf.github.io/Portfolio_2.1/gilles-kaufmann.html">
+    <meta property="og:image" content="https://gestevesf.github.io/Portfolio_2.1/img/gilles-kaufmann/home-new.webp">
+    <script src="https://kit.fontawesome.com/c5661217fe.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/case-study.css">
+    <link href="img/favicon.ico" rel="shortcut icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700;800;900&family=Source+Code+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="cs-page">
+    <a class="cs-skip" href="#cs-main">Skip to content</a>
+
+    <header>
+        <nav id="nav-fixed">
+            <a href="index.html" class="logo" aria-label="Gonçalo Ferreira — home">
+                <img class="logo-white" src="img/gf-logo-white@2x.png" alt="">
+                <img class="logo-blue" src="img/gf-logo-blue@2x.png" alt="">
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="index.html#about" class="nav-link">about</a></li>
+                <li class="nav-item"><a href="index.html#experience" class="nav-link">experience</a></li>
+                <li class="nav-item"><a href="index.html#work" class="nav-link">work</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">contact</a></li>
+            </ul>
+            <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </nav>
+    </header>
+
+    <main id="cs-main" class="cs">
+
+        <!-- 0 HERO -->
+        <section class="cs-hero" aria-labelledby="cs-title">
+            <p class="cs-eyebrow">Case study · Website redesign · <span class="cs-pill">Launching 2027</span></p>
+            <h1 id="cs-title">What happens when a tiler becomes a project manager, but the website stays a tiler?</h1>
+            <p class="cs-lede">Gilles Kaufmann GmbH had moved from laying tiles to running whole building projects. Its website still explained how ceramic tiles are fired. In 4 to 5 days I restructured the site around the business it is today, wrote all the German copy, designed the pages and built them in our CMS.</p>
+
+            <figure class="cs-compare" data-compare>
+                <div class="cs-compare__stage">
+                    <img class="cs-compare__img cs-compare__img--after" src="img/gilles-kaufmann/home-new.webp" width="1440" height="757" alt="New home page: logo with the tagline Bauleitung and Projektmanagement, a black-and-white photo of two site managers and the headline Ihr Projekt. Unser Anspruch.">
+                    <div class="cs-compare__before">
+                        <img class="cs-compare__img" src="img/gilles-kaufmann/home-old.webp" width="1440" height="757" alt="Old home page: logo listing stove building, natural stone and ceramic tiles above a large photo of tiles.">
+                    </div>
+                    <span class="cs-compare__tag cs-compare__tag--before" aria-hidden="true">Live today</span>
+                    <span class="cs-compare__tag cs-compare__tag--after" aria-hidden="true">Launching 2027</span>
+                    <span class="cs-compare__handle" aria-hidden="true"></span>
+                    <input class="cs-compare__range" type="range" min="0" max="100" value="50" aria-label="Compare the old and new home page. Left shows the old site, right the new one.">
+                </div>
+                <figcaption>Drag or use the arrow keys to compare. Old site on the left, new site on the right.</figcaption>
+            </figure>
+        </section>
+
+        <!-- 1 FACTS -->
+        <section class="cs-facts" aria-label="Project facts">
+            <dl>
+                <div><dt>Client</dt><dd>Gilles Kaufmann GmbH, Seengen AG</dd></div>
+                <div><dt>My role</dt><dd>Design, German copy, front-end</dd></div>
+                <div><dt>Team</dt><dd>Me, plus my boss for client contact, photos and the logo</dd></div>
+                <div><dt>Time</dt><dd>4 to 5 days, September 2026</dd></div>
+                <div><dt>Tools</dt><dd>Dolphin CMS, HTML, CSS, JavaScript, Figma</dd></div>
+                <div><dt>Status</dt><dd>Launching 2027</dd></div>
+            </dl>
+        </section>
+
+        <div class="cs-layout">
+            <nav class="cs-index" aria-label="Case study sections">
+                <p class="cs-index__title">On this page</p>
+                <ol>
+                    <li><a href="#shift">The shift</a></li>
+                    <li><a href="#brief">The brief</a></li>
+                    <li><a href="#decisions">Five decisions</a></li>
+                    <li><a href="#build">Built in the CMS</a></li>
+                    <li><a href="#outcome">Outcome</a></li>
+                    <li><a href="#reflection">Reflection</a></li>
+                </ol>
+            </nav>
+
+            <div class="cs-content">
+
+                <!-- 2 THE SHIFT -->
+                <section id="shift" class="cs-section" aria-labelledby="shift-h">
+                    <h2 id="shift-h">The shift</h2>
+                    <p>The business had changed, the website hadn't. The old header listed three trades, and stove building didn't even have a page. By the time I started, <strong class="hl">Bauleitung and Projektmanagement were the main business</strong>, tiles and stone came third, and stoves were gone.</p>
+                    <div class="cs-thennow">
+                        <div class="cs-card cs-card--then">
+                            <h3>Then</h3>
+                            <ul>
+                                <li>Ofen- und Cheminéebau</li>
+                                <li>Natursteinbeläge</li>
+                                <li>Keramische Beläge</li>
+                            </ul>
+                            <p class="cs-card__note">A site-builder template, sorted by material</p>
+                        </div>
+                        <div class="cs-card cs-card--now">
+                            <h3>Now</h3>
+                            <ul>
+                                <li>Bauleitung</li>
+                                <li>Projektmanagement</li>
+                                <li>Keramik- und Natursteinarbeiten</li>
+                            </ul>
+                            <p class="cs-card__note">Custom templates in Dolphin, sorted by what a client asks</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3 THE BRIEF -->
+                <section id="brief" class="cs-section" aria-labelledby="brief-h">
+                    <h2 id="brief-h">The brief</h2>
+                    <blockquote class="cs-quote">
+                        <p>“An updated website.”</p>
+                    </blockquote>
+                    <p>That was it. The client didn't send any text, photos or strategy. So the structure, every heading and paragraph in German, and the design all had to come from me.</p>
+                    <ul class="cs-chips" aria-label="Constraints">
+                        <li>One-week budget</li>
+                        <li>Solo designer and developer</li>
+                        <li>Built in Dolphin, Creants' own CMS</li>
+                        <li>No copy or photos supplied</li>
+                    </ul>
+                </section>
+
+                <!-- 4 DECISIONS -->
+                <section id="decisions" class="cs-section" aria-labelledby="decisions-h">
+                    <h2 id="decisions-h">Five decisions</h2>
+                    <p>Each one starts with what was wrong, then what I did and why.</p>
+
+                    <!-- 01 -->
+                    <article class="cs-decision" aria-labelledby="d1-h">
+                        <p class="cs-decision__num" aria-hidden="true">01</p>
+                        <h3 id="d1-h">Structure by the questions a client asks</h3>
+                        <dl class="cs-pwy">
+                            <div><dt>Problem</dt><dd>The menu was sorted by material, and Kontakt was hidden in a “Firma” menu that only opened on hover, so on a phone you couldn't open it at all.</dd></div>
+                            <div><dt>What I did</dt><dd>I sorted the new menu by what a client wants to know: what do you do (Leistungen), who are you (Über uns), what have you built (Referenzen) and how do I reach you (Kontakt). Schulung is a page for their training offer.</dd></div>
+                            <div><dt>Why</dt><dd>Someone handing over a building project doesn't think in materials. They want to know if you can run their project, and how to start.</dd></div>
+                        </dl>
+
+                        <div class="cs-sitemap" role="group" aria-label="Sitemap, old and new">
+                            <div class="cs-sitemap__col">
+                                <p class="cs-sitemap__label">Old: sorted by material</p>
+                                <ul>
+                                    <li>Home</li>
+                                    <li>Keramische Beläge <span>How ceramic tiles are made</span></li>
+                                    <li>Naturstein Beläge</li>
+                                    <li>Firma ▾ <span>Kontakt, Firmengeschichte, Leitbild. Opens on hover only.</span></li>
+                                </ul>
+                            </div>
+                            <div class="cs-sitemap__col cs-sitemap__col--new">
+                                <p class="cs-sitemap__label">New: sorted by questions</p>
+                                <ul>
+                                    <li>Leistungen <span>What do you do?</span></li>
+                                    <li>Über uns <span>Who are you?</span></li>
+                                    <li>Referenzen <span>What have you built?</span></li>
+                                    <li>Kontakt <span>How do I reach you?</span></li>
+                                    <li>Schulung <span>Their training offer</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <aside class="cs-aside" aria-label="The road not taken">
+                            <p class="cs-aside__title">The road not taken</p>
+                            <p>My first idea was one long page. I dropped it, because the three services, the company story, the projects and the contact details were all fighting for attention, and the project list had no room to grow.</p>
+                        </aside>
+                    </article>
+
+                    <!-- 02 -->
+                    <article class="cs-decision" aria-labelledby="d2-h">
+                        <p class="cs-decision__num" aria-hidden="true">02</p>
+                        <h3 id="d2-h">Referenzen, tagged by service</h3>
+                        <dl class="cs-pwy">
+                            <div><dt>Problem</dt><dd>The old site had no place to show finished work at all.</dd></div>
+                            <div><dt>What I did</dt><dd>Referenzen wasn't in the brief. I added it. Every finished job gets tagged with its service, so someone reading about Bauleitung can jump straight to Bauleitung projects.</dd></div>
+                            <div><dt>Why</dt><dd>For a company that sells trust in large projects, <strong class="hl">a finished project says more than any promise</strong>.</dd></div>
+                        </dl>
+                        <div class="cs-tags" aria-hidden="true">
+                            <span class="cs-tag cs-tag--on">Bauleitung</span>
+                            <span class="cs-tag">Projektmanagement</span>
+                            <span class="cs-tag">Keramik &amp; Naturstein</span>
+                        </div>
+                        <p class="cs-placeholder">The page is built and waiting for the client's photos and project descriptions.</p>
+                        <!-- TO ADD: screenshot of Referenzen with tagged projects -->
+                    </article>
+
+                    <!-- 03 -->
+                    <article class="cs-decision" aria-labelledby="d3-h">
+                        <p class="cs-decision__num" aria-hidden="true">03</p>
+                        <h3 id="d3-h">Copy that sells the result</h3>
+                        <dl class="cs-pwy">
+                            <div><dt>Problem</dt><dd>On the old ceramics page you learned that stoneware is fired at 1,250 to 1,300 °C, and only at the very end were you invited to get in touch.</dd></div>
+                            <div><dt>What I did</dt><dd>On the new Leistungen page each service starts with what the client gets, “Ihr Projekt in erfahrenen Händen”, and then lists the work: tendering, coordinating the trades, scheduling, cost control and supervision until handover.</dd></div>
+                            <div><dt>Why</dt><dd>A visitor wants to know what you'll do for them, not how tiles are made.</dd></div>
+                        </dl>
+
+                        <figure class="cs-compare cs-compare--wide" data-compare>
+                            <div class="cs-compare__stage">
+                                <img class="cs-compare__img cs-compare__img--after" src="img/gilles-kaufmann/leistungen-new.webp" width="1440" height="900" loading="lazy" alt="New Leistungen page: three services, each with a short promise and a list of tasks.">
+                                <div class="cs-compare__before">
+                                    <img class="cs-compare__img" src="img/gilles-kaufmann/keramik-old.webp" width="1440" height="900" loading="lazy" alt="Old Keramische Beläge page: a long text about how earthenware and stoneware are fired.">
+                                </div>
+                                <span class="cs-compare__tag cs-compare__tag--before" aria-hidden="true">Live today</span>
+                                <span class="cs-compare__tag cs-compare__tag--after" aria-hidden="true">Launching 2027</span>
+                                <span class="cs-compare__handle" aria-hidden="true"></span>
+                                <input class="cs-compare__range" type="range" min="0" max="100" value="50" aria-label="Compare the old ceramics page with the new Leistungen page">
+                            </div>
+                            <figcaption>Old Keramische Beläge page on the left, new Leistungen page on the right.</figcaption>
+                        </figure>
+
+                        <h4 class="cs-subhead">A process a client can follow</h4>
+                        <p>Someone handing over a building project also wants to know what happens after the first call. So on Über uns I added four steps.</p>
+                        <ol class="cs-steps">
+                            <li><span>1</span>Kennenlernen</li>
+                            <li><span>2</span>Planung</li>
+                            <li><span>3</span>Umsetzung</li>
+                            <li><span>4</span>Übergabe</li>
+                        </ol>
+                    </article>
+
+                    <!-- 04 -->
+                    <article class="cs-decision" aria-labelledby="d4-h">
+                        <p class="cs-decision__num" aria-hidden="true">04</p>
+                        <h3 id="d4-h">Contact on every page</h3>
+                        <dl class="cs-pwy">
+                            <div><dt>Problem</dt><dd>Contact was two levels down, and the phone number wasn't a link. On mobile the body text was 11.2 px.</dd></div>
+                            <div><dt>What I did</dt><dd>Kontakt is now in the main menu. Every page ends with the same dark band, “Lassen Sie uns Ihr Projekt besprechen”, with a red button and three promises underneath: personal advice, work on schedule, clean and precise work. The phone number is a tap-to-call link, and mobile text is 16 px with a 24 px line height.</dd></div>
+                            <div><dt>Why</dt><dd>Whoever reaches the end of a page is interested. <strong class="hl">They shouldn't have to look for the next step.</strong></dd></div>
+                        </dl>
+                        <figure class="cs-shot">
+                            <img src="img/gilles-kaufmann/contact-band.webp" width="1440" height="182" loading="lazy" alt="The contact band: dark stone texture, the headline Lassen Sie uns Ihr Projekt besprechen, a red Kontakt aufnehmen button and three promises with small red icons.">
+                            <figcaption><span class="cs-pill">Launching 2027</span> The contact band that closes every page.</figcaption>
+                        </figure>
+                        <div class="cs-phones">
+                            <figure>
+                                <img src="img/gilles-kaufmann/mobile-old.webp" width="390" height="844" loading="lazy" alt="Old home page on a phone: a small logo, a large tile photo and small grey text.">
+                                <figcaption>Live today</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="img/gilles-kaufmann/mobile-new.webp" width="390" height="844" loading="lazy" alt="New home page on a phone: logo, menu button and the headline Ihr Projekt. Unser Anspruch over a site photo.">
+                                <figcaption>Launching 2027</figcaption>
+                            </figure>
+                        </div>
+                    </article>
+
+                    <!-- 05 -->
+                    <article class="cs-decision" aria-labelledby="d5-h">
+                        <p class="cs-decision__num" aria-hidden="true">05</p>
+                        <h3 id="d5-h">A calm visual system</h3>
+                        <dl class="cs-pwy">
+                            <div><dt>Problem</dt><dd>The old body text was 14 px grey Ubuntu on white, with a contrast of 4.42:1, just under the 4.5:1 that WCAG AA asks for.</dd></div>
+                            <div><dt>What I did</dt><dd>My boss redesigned the logo with a crimson red. I picked new-hero, a geometric typeface, to go with it, and we used black-and-white site photos in the hero slider. Red is only used for buttons and for the icons of the three services.</dd></div>
+                            <div><dt>Why</dt><dd>The photos look calm and professional, and the font gives the site a younger attitude. Together they show a company that has modernised along with what it offers, and <strong class="hl">the eye goes to the button first</strong>.</dd></div>
+                        </dl>
+                        <ul class="cs-swatches" aria-label="Colours">
+                            <li><span class="cs-swatch" style="background:#AE1022"></span><strong>Crimson #AE1022</strong>Logo, buttons and service icons. White on it: 7.25:1</li>
+                            <li><span class="cs-swatch" style="background:#222222"></span><strong>Text #222222</strong>On white: 14.3:1</li>
+                            <li><span class="cs-swatch cs-swatch--light" style="background:#FFFFFF"></span><strong>Surface #FFFFFF</strong>White and light grey bands</li>
+                        </ul>
+                        <div class="cs-stats">
+                            <p><span class="cs-stat cs-stat--old">4.42:1</span>Old body text contrast. Fails AA.</p>
+                            <p><span class="cs-stat">14.3:1</span>New body text contrast.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- 5 BUILD -->
+                <section id="build" class="cs-section" aria-labelledby="build-h">
+                    <h2 id="build-h">Built in the CMS</h2>
+                    <p>Most pages use existing Creants templates, which I set up for this site. I built two new ones: a page banner with image, heading and intro, and the contact band with its icon bar. <strong class="hl">The client's editor can add both to any new page without asking us.</strong></p>
+                    <!-- TO ADD: screenshot of the banner template in the Dolphin editor
+                    <figure class="cs-shot cs-shot--placeholder">
+                        <div class="cs-placeholder-box">[Screenshot: the banner template in the Dolphin editor]</div>
+                    </figure>
+                    -->
+                    <ul class="cs-checklist" aria-label="Basics on every page">
+                        <li>Page language set to German</li>
+                        <li>Header, nav, main and footer landmarks</li>
+                        <li>A descriptive title on every page</li>
+                        <li>Animations off for visitors who turn on reduced motion</li>
+                    </ul>
+                    <p class="cs-callout"><strong>One trade-off:</strong> the new home page is 3.9 MB over 37 requests, against 13 requests before, mostly because of big JPG images. Converting them to WebP is on the list before launch.</p>
+                </section>
+
+                <!-- 6 OUTCOME -->
+                <section id="outcome" class="cs-section" aria-labelledby="outcome-h">
+                    <h2 id="outcome-h">Outcome</h2>
+                    <p>The new site launches in 2027. Referenzen and Schulung are waiting for the client's content. Google Analytics goes on at launch, and the form gets a Projektart field. That way we can see if Bauleitung enquiries go up, which is what the redesign is for.</p>
+                    <!-- TO ADD after launch: numbers and a client quote
+                    <ul class="cs-kpis">
+                        <li><span class="cs-kpi__value">[—]</span><span class="cs-kpi__label">Enquiries per month, before and after launch</span></li>
+                        <li><span class="cs-kpi__value">[—]</span><span class="cs-kpi__label">Share of enquiries for Bauleitung</span></li>
+                        <li><span class="cs-kpi__value">[—]</span><span class="cs-kpi__label">Lighthouse accessibility and performance</span></li>
+                    </ul>
+                    <p class="cs-placeholder">[A sentence from the client after launch]</p>
+                    -->
+                </section>
+
+                <!-- 7 REFLECTION -->
+                <section id="reflection" class="cs-section" aria-labelledby="reflection-h">
+                    <h2 id="reflection-h">Reflection</h2>
+                    <h3 class="cs-subhead">Before launch</h3>
+                    <ul class="cs-list">
+                        <li>Hide Referenzen and Schulung from the menu until they have content, and swap the stand-in images for real projects.</li>
+                        <li>Put the phone number and an enquiry button in the header, add a phone icon on mobile, and ask for project type, location and timing in the form.</li>
+                        <li>Fix accessibility in the templates: labels on every form field, a real button for the mobile menu, project cards as real links, named slider arrows, a visible focus style and alt text on every content image.</li>
+                    </ul>
+                    <p>About the images: some are AI-generated stand-ins I made, and some my boss took on site. For a local builder, photos of real jobs are more convincing, so the AI images go as Referenzen fills up.</p>
+                    <h3 class="cs-subhead">What I'd do differently</h3>
+                    <p>The copy talks to three audiences: private Bauherren, architects and companies. Without a brief or a talk with the owner, I gave them all the same weight. This project showed me that <strong class="hl">one hour with the owner before starting</strong> would have told me who to write for first, and given me the reasons behind the design in writing.</p>
+                </section>
+
+                <!-- 8 SIGN-OFF -->
+                <section class="cs-signoff" aria-label="Thanks">
+                    <p>Thanks a lot for scrolling until the end!</p>
+                    <p>I'd love to hear your feedback, so don't hesitate to write me at <a href="mailto:g.estevesferreira@gmail.com">g.estevesferreira@gmail.com</a>.</p>
+                    <p class="cs-signoff__name">Gonçalo Esteves Ferreira</p>
+                    <a class="cs-next" href="index.html#work">Back to all work</a>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div id="contact" class="container">
+            <div class="col-left">
+                <h2>Need a designer who codes?</h2>
+                <h2>Let's work together.</h2>
+                <a href="mailto:g.estevesferreira@gmail.com" class="btn">Get in Touch</a>
+            </div>
+            <div class="col-right">
+                <ul class="social">
+                    <li><a href="https://github.com/gestevesf" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+                    <li><a href="https://twitter.com/GEstevesF" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-twitter" aria-hidden="true"></i></a></li>
+                    <li><a href="https://www.linkedin.com/in/gestevesf/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+                    <li><a href="https://www.behance.net/gestevesf" target="_blank" rel="noopener" aria-label="Behance"><i class="fa-brands fa-behance" aria-hidden="true"></i></a></li>
+                    <li><a href="https://github.com/gestevesf/Portfolio_2.1" target="_blank" rel="noopener" aria-label="Source code of this site"><i class="fa-solid fa-code" aria-hidden="true"></i></a></li>
+                </ul>
+            </div>
+        </div>
+        <p>© <span id="year">2026</span> Gonçalo Ferreira</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/case-study.js"></script>
+</body>
+</html>

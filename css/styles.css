@@ -4,7 +4,8 @@
     --bold-font: 600;
     --bolder-font: 900;
     --primary-color: #0A192F;
-    --secondary-color: #2196F3;
+    --secondary-color: #0F6CC0;          /* buttons, and blue text on white or light blue */
+    --secondary-color-on-dark: #2196F3;  /* blue text and outlines on navy */
     --line-height: 1.7rem;
     --transition: 0.2s ease-in;
 }
@@ -33,6 +34,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    padding: 24px 0;    /* same gap above the header and below the footer */
 }
 
 ul li {
@@ -56,7 +58,12 @@ header, main, footer {
 }
 
 section {
-    margin: 40px 0;
+    margin: 64px 0;
+}
+
+/* Menu links stop below the sticky header instead of under it */
+main > section {
+    scroll-margin-top: var(--bar-top, 110px);
 }
 
 
@@ -100,12 +107,12 @@ p {
 .btn {
     display: flex;
     justify-content: center;
-    background-color: #2196F3;
+    background-color: var(--secondary-color);
     color: white;
     text-decoration: none;
     text-transform: uppercase;
     padding: 20px 40px;
-    border: 2px solid #2196F3;
+    border: 2px solid var(--secondary-color);
     width: auto;
     margin-top: 40px;
     border-radius: 12px;
@@ -113,7 +120,7 @@ p {
 
 .btn:hover {
     background-color: white;
-    color: #2196F3;
+    color: var(--secondary-color);
     border: 2px solid white;
 }
 
@@ -127,13 +134,13 @@ p {
 
 .b3 {
     background-color: transparent;
-    color: #2196F3;
+    color: var(--secondary-color);
     max-width: 300px;
 }
 
 .b3:hover {
-    background-color: #2196F3;
-    border: 2px solid #2196F3;
+    background-color: var(--secondary-color);
+    border: 2px solid var(--secondary-color);
     color: white;
 }
 */
@@ -143,14 +150,16 @@ p {
 /* Nav Bar */
 header {
     position: sticky;
-    top: 10px;
+    top: 24px;
     /*width: 100%;
     max-width: 1280px;
     margin: 0 80px;*/
-    z-index: 1;
+    z-index: 10;
     border: 3px solid #0A192F;
     background-color: #0A192F;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    /* 2nd shadow: a white band above and around the header, so text
+       scrolling under it doesn't show in the gap at the top. */
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1), 0 -40px 0 24px #fff;
     border-radius: 16px;
 }
 
@@ -164,6 +173,44 @@ nav {
 nav a {
     color:white;
     text-transform: uppercase;
+}
+
+/* Hover and keyboard focus: a lighter blue plus a dot, so colour isn't the only sign */
+.nav-link:hover,
+.nav-link:focus-visible {
+    color: var(--secondary-color-on-dark);
+}
+
+.nav-link,
+#contact ul.social a {
+    position: relative;
+}
+
+.nav-link::after,
+#contact ul.social a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -8px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: currentColor;
+    opacity: 0;
+    transform: translate(-50%, -4px);
+    transition: opacity var(--transition), transform var(--transition);
+}
+
+#contact ul.social a::after {
+    bottom: 0;
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+#contact ul.social a:hover::after,
+#contact ul.social a:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
 }
 
 .hamburger {
@@ -218,7 +265,7 @@ nav a {
 }
 
 #nav-fixed.scrolled a:hover {
-    color: #2196F3;
+    color: var(--secondary-color);
 }
 
 #nav-fixed.scrolled .logo-white {
@@ -325,85 +372,86 @@ nav a {
 }
 
 .wrapper {
+    width: 100%;
     display: flex;
+    flex-direction: column;
+    gap: 2rem;
     padding: 2.5rem 5.5rem;
     border: 3px solid;
     background-color: #EDF4FF;
     border-radius: 0 0 16px 16px
 }
 
+/* Glass tab bar: sticks under the header while the panel scrolls.
+   --bar-top is set by script.js from the header's real height. */
 .wrapper .wrapper_left {
-    height: 100%;
-    padding-right: 50px;
-    display: flex;
-    align-items: center;
-    /*border-top-left-radius: 15px;
-    border-bottom-left-radius: 15px;
-    box-shadow: 10px 0 13px 0 rgba(41, 41, 57, 0.2);*/
+    position: sticky;
+    top: var(--bar-top, 110px);
+    z-index: 1;
+    padding: 8px 0;                 /* side padding is on the list, see below */
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 60%),
+        rgba(255, 255, 255, 0.45);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    box-shadow:
+        inset 0 1px 0 #fff,
+        inset 0 -1px 0 rgba(10, 25, 47, 0.06),
+        0 10px 28px rgba(10, 25, 47, 0.12),
+        0 -12px 0 8px #EDF4FF;      /* hides text in the gap under the header */
+    overflow-x: auto;
+    scrollbar-width: none;
 }
 
-.wrapper .wrapper_left ul li h4 {
-    position: relative;
-    list-style: none;
-    margin: 0.5rem;
-    font-weight: 500;
+.wrapper .wrapper_left::-webkit-scrollbar {
+    display: none;
+}
+
+/* The side padding sits on the list, so the last tab keeps its 8px gap when scrolled */
+.wrapper .wrapper_left ul {
+    display: flex;
+    gap: 4px;
+    width: max-content;
+    min-width: 100%;
+    padding: 0 8px;
+    white-space: nowrap;
 }
 
 .wrapper .wrapper_left ul li {
-    margin-bottom: 24px;
+    padding: 8px 16px;
     border-radius: 8px;
-    padding: 8px;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.4s ease;
     cursor: pointer;
 }
 
-.wrapper .wrapper_left ul li:before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 4px;
-    height: 100%;
-    background: #2196F3;
-    /*background: linear-gradient(
-        126deg,
-        rgba(2, 0, 36, 1) 0%,
-        #2196DA 0%,
-        #2196F3 100%
-    );
-    border-radius: 5px;
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;*/
-    transition: all 0.4s ease;
+.wrapper .wrapper_left ul li h4 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+    text-transform: none;
 }
 
 .wrapper .wrapper_left ul li:hover {
-    transition: 0.1s ease;
-    color: #2196F3;
+    background: rgba(255, 255, 255, 0.6);
 }
 
 .wrapper .wrapper_left ul li.active {
-    width: 100%;
+    background: var(--secondary-color);
+    color: #fff;
 }
 
 .wrapper .wrapper_left ul li.active h4 {
-    color: white;
-    font-weight: 600;
+    font-weight: 700;
 }
 
-.wrapper .wrapper_left ul li.active:before {
-    width: 100%;
-    transition: all 0.2s ease;
-}
-  
-.wrapper .wrapper_left ul li:last-child {
-    margin-bottom: 0;
+.wrapper .wrapper_left [role="tab"]:focus-visible {
+    outline-offset: -3px;
 }
 
 .wrapper .wrapper_right {
-    width: 750px;
+    width: 100%;
+    max-width: 900px;
 }
 
 .wrapper .wrapper_right .item p {
@@ -438,11 +486,11 @@ nav a {
 
 #work h3 {
     font-family: "Exo", sans-serif;
-    color: #2196F3;
+    color: var(--secondary-color);
     text-transform: uppercase;
     font-size: 2.441rem;
     font-weight: 700;
-    padding-bottom: 1.7rem;
+    /*padding-bottom: 1.7rem;*/
 }
 
 #work p {
@@ -459,7 +507,7 @@ nav a {
 }
 
 #work a.project1:hover {
-    background-color: var(--secondary-color);
+    background-color: var(--secondary-color-on-dark);
 } 
 
 #work a.project2:hover {
@@ -468,6 +516,16 @@ nav a {
 
 #work a.project3:hover {
     background-color: #9C212D;
+}
+
+/* Dark card: white text on hover (7.87:1) */
+#work a.project3:hover,
+#work a.project3:hover h3 {
+    color: #fff;
+}
+
+#work a.project4:hover {
+    background-color: #F5D6DA;
 }
 
 #work img {
@@ -552,7 +610,7 @@ footer p {
 }
 
 #contact a:hover {
-    color: #2196F3;
+    color: var(--secondary-color);
     font-weight: 600;
     transition: none;
 }
@@ -613,20 +671,24 @@ footer p {
         padding: 1.5rem;
     }
 
+    /* Mobile menu drops down out of the nav bar and rolls back up on close */
     .nav-menu {
         position: fixed;
-        left: -100%;
-        top: 4.5rem;
+        left: 5%;
+        top: calc(var(--bar-top, 116px) - 24px);
         flex-direction: column;
         background-color: #0A192F;
-        width: 100%;
-        transition: 0.3s;
+        width: 90%;
+        border-radius: 0 0 16px 16px;
+        clip-path: inset(0 0 100% 0);
+        visibility: hidden;
+        transition: clip-path 0.35s ease, visibility 0s linear 0.35s;
     }
 
     .nav-menu.active {
-        left: 5%;
-        width: 90%;
-        border-radius: 0 0 16px 16px;
+        clip-path: inset(0 0 0 0);
+        visibility: visible;
+        transition: clip-path 0.35s ease, visibility 0s;
     }
 
     .nav-item {
@@ -716,21 +778,8 @@ footer p {
     }
 
     .wrapper {
-        flex-direction: column;
         gap: 24px;
         padding: 1.5rem;
-    }
-
-    .wrapper .wrapper_right {
-        width: 100%;
-    }
-
-    .wrapper .wrapper_left ul li {
-        margin-bottom: 10px;
-    }
-
-    .wrapper .wrapper_left ul li h4 {
-        margin: 0.5rem;
     }
     
 
@@ -776,7 +825,7 @@ footer p {
         padding: 1.5rem;
         font-size: smaller;
         text-align: center;
-        margin-bottom: 2.5rem;
+        margin-bottom: 0;
     }
 
     #contact {
@@ -851,20 +900,24 @@ footer p {
         padding: 1.5rem;
     }
 
+    /* Mobile menu drops down out of the nav bar and rolls back up on close */
     .nav-menu {
         position: fixed;
-        left: -100%;
-        top: 5rem;
+        left: 5%;
+        top: calc(var(--bar-top, 116px) - 24px);
         flex-direction: column;
         background-color: #0A192F;
-        width: 100%;
-        transition: 0.3s;
+        width: 90%;
+        border-radius: 0 0 16px 16px;
+        clip-path: inset(0 0 100% 0);
+        visibility: hidden;
+        transition: clip-path 0.35s ease, visibility 0s linear 0.35s;
     }
 
     .nav-menu.active {
-        left: 5%;
-        width: 90%;
-        border-radius: 0 0 16px 16px;
+        clip-path: inset(0 0 0 0);
+        visibility: visible;
+        transition: clip-path 0.35s ease, visibility 0s;
     }
 
     .nav-item {
@@ -942,21 +995,8 @@ footer p {
     }
 
     .wrapper {
-        flex-direction: column;
         gap: 24px;
         padding: 1.5rem;
-    }
-
-    .wrapper .wrapper_right {
-        width: 100%;
-    }
-
-    .wrapper .wrapper_left ul li {
-        margin-bottom: 10px;
-    }
-
-    .wrapper .wrapper_left ul li h4 {
-        margin: 0.5rem;
     }
     
 
@@ -1005,7 +1045,7 @@ footer p {
         padding: 1.5rem;
         font-size: smaller;
         text-align: center;
-        margin-bottom: 2.5rem;
+        margin-bottom: 0;
     }
 
     #contact {
@@ -1047,28 +1087,28 @@ footer p {
         padding: 2.5rem 3.5rem;
     }
     #about h2 {
-        padding: 3.5rem;
+        padding: 2.5rem 3.5rem;
     }
 
     .about-text {
-        padding: 3.5rem;
+        padding: 2.5rem 3.5rem;
     }
 
     #experience h2 {
-        padding: 3.5rem;
+        padding: 2.5rem 3.5rem;
     }
 
     .wrapper {
-        padding: 3.5rem;
+        padding: 2.5rem 3.5rem;
     }
 
     #work h2 {
-        padding: 3.5rem;
+        padding: 2.5rem 3.5rem;
         justify-content: flex-start;
     }
 
     #work .row {
-        padding: 3.5rem;
+        padding: 2.5rem 3.5rem;
     }
 
     #work .col-right{
@@ -1127,13 +1167,45 @@ footer p {
 a:focus-visible,
 button:focus-visible,
 [role="tab"]:focus-visible {
-    outline: 3px solid #2196F3;
+    outline: 3px solid var(--secondary-color);
     outline-offset: 3px;
+}
+
+/* On navy the outline needs the lighter blue */
+header a:focus-visible,
+header button:focus-visible,
+.intro-text a:focus-visible,
+#contact .col-left a:focus-visible {
+    outline-color: var(--secondary-color-on-dark);
+}
+
+.wrapper .wrapper_left ul li.active:focus-visible {
+    outline-color: #fff;
 }
 
 /* Hidden tab panels */
 .item[hidden] {
     display: none !important;
+}
+
+/* Scroll reveal: script.js adds .reveal, then .is-visible */
+.reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: none;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: opacity 1.2s ease-in-out, transform 1.2s ease-in-out;
+}
+
+@media print {
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 /* Respect users who prefer less motion */
