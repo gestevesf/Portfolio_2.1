@@ -4,10 +4,54 @@
     --bold-font: 600;
     --bolder-font: 900;
     --primary-color: #0A192F;
-    --secondary-color: #0F6CC0;          /* buttons, and blue text on white or light blue */
-    --secondary-color-on-dark: #2196F3;  /* blue text and outlines on navy */
+    --secondary-color: #0F6CC0;          /* button and active tab background, white text on it */
+    --secondary-color-on-dark: #2196F3;  /* blue text and outlines on the navy blocks */
     --line-height: 1.7rem;
     --transition: 0.2s ease-in;
+
+    /* Colours by role. Dark mode changes these below; the rest of the CSS only uses the names. */
+    color-scheme: light;
+    --page-color: #fff;                    /* page background */
+    --text-color: var(--primary-color);    /* text on the page and on panels */
+    --link-color: var(--secondary-color);  /* blue text on the page and on panels */
+    --block-color: var(--primary-color);   /* header, hero, section titles, contact */
+    --on-block-color: #EDF4FF;             /* section titles on those blocks */
+    --panel-color: #EDF4FF;                /* content boxes */
+    --border-color: var(--primary-color);  /* 3px borders */
+    --photo-color: #C9DBF5;                /* behind the cut-out portrait */
+
+    /* Glass tab bar */
+    --glass-color: rgba(255, 255, 255, 0.45);
+    --glass-shine: rgba(255, 255, 255, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.9);
+    --glass-edge-top: #fff;
+    --glass-edge-bottom: rgba(10, 25, 47, 0.06);
+    --glass-shadow: rgba(10, 25, 47, 0.12);
+    --glass-hover: rgba(255, 255, 255, 0.6);
+}
+
+/* Dark mode. data-theme is set on <html> by the small script in the <head>.
+   Screen only, so a printed page keeps dark text on white. */
+@media screen {
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+        --secondary-color-on-dark: #64B5F6;
+        --page-color: #0A192F;
+        --text-color: #E6EEFA;
+        --link-color: #64B5F6;
+        --block-color: #1D3557;
+        --panel-color: #112240;
+        --border-color: #1D3557;
+        --photo-color: #3F6CA8;
+
+        --glass-color: rgba(38, 64, 102, 0.6);
+        --glass-shine: rgba(255, 255, 255, 0.08);
+        --glass-border: rgba(255, 255, 255, 0.14);
+        --glass-edge-top: rgba(255, 255, 255, 0.12);
+        --glass-edge-bottom: rgba(0, 0, 0, 0.2);
+        --glass-shadow: rgba(0, 0, 0, 0.35);
+        --glass-hover: rgba(255, 255, 255, 0.1);
+    }
 }
 
 
@@ -30,7 +74,8 @@ html {
 body {
     font-family: "Source Code Pro", monospace;
     font-size: 18px;
-    color: #0A192F;
+    color: var(--text-color);
+    background-color: var(--page-color);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -43,11 +88,11 @@ ul li {
   
 a {
     text-decoration: none;
-    color: var(--primary-color);
+    color: var(--text-color);
 }
   
 a:hover {
-    color: var(--secondary-color);
+    color: var(--link-color);
     font-weight: 600;
 } 
 
@@ -155,11 +200,11 @@ header {
     max-width: 1280px;
     margin: 0 80px;*/
     z-index: 10;
-    border: 3px solid #0A192F;
-    background-color: #0A192F;
-    /* 2nd shadow: a white band above and around the header, so text
+    border: 3px solid var(--border-color);
+    background-color: var(--block-color);
+    /* 2nd shadow: a page-coloured band above and around the header, so text
        scrolling under it doesn't show in the gap at the top. */
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1), 0 -40px 0 24px #fff;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1), 0 -40px 0 24px var(--page-color);
     border-radius: 16px;
 }
 
@@ -177,16 +222,22 @@ nav a {
 
 /* Hover and keyboard focus: a lighter blue plus a dot, so colour isn't the only sign */
 .nav-link:hover,
-.nav-link:focus-visible {
+.nav-link:focus-visible,
+.theme-toggle:focus-visible,
+.hamburger:focus-visible {
     color: var(--secondary-color-on-dark);
 }
 
 .nav-link,
+.theme-toggle,
+.hamburger,
 #contact ul.social a {
     position: relative;
 }
 
 .nav-link::after,
+.theme-toggle::after,
+.hamburger::after,
 #contact ul.social a::after {
     content: "";
     position: absolute;
@@ -207,39 +258,148 @@ nav a {
 
 .nav-link:hover::after,
 .nav-link:focus-visible::after,
+.theme-toggle:focus-visible::after,
+.hamburger:focus-visible::after,
 #contact ul.social a:hover::after,
 #contact ul.social a:focus-visible::after {
     opacity: 1;
     transform: translate(-50%, 0);
 }
 
+/* Dark mode button: moon in light mode, sun in dark mode.
+   The menu button for phones and tablets shares its size and line style.
+   44px to tap; the negative margin keeps the header height as it was. */
+.theme-toggle,
+.hamburger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: -12px -12px -12px 28px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: white;
+    cursor: pointer;
+}
+
+.theme-toggle svg,
+.hamburger svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.theme-toggle::after,
+.hamburger::after {
+    bottom: 2px;
+}
+
+.theme-toggle .icon-sun,
+[data-theme="dark"] .theme-toggle .icon-moon {
+    display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+    display: block;
+}
+
+/* Switch all colours at once instead of element by element */
+.theme-switching * {
+    transition: none !important;
+}
+
+/* Only where there is a real pointer: on touch screens the hover colour would stay on after a tap */
+@media (hover: hover) {
+    .theme-toggle:hover,
+    .hamburger:hover {
+        color: var(--secondary-color-on-dark);
+    }
+
+    .theme-toggle:hover::after,
+    .hamburger:hover::after {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
 .hamburger {
     display: none;
 }
 
-.bar {
-    display: block;
-    width: 25px;
-    height: 3px;
-    margin: 5px auto;
-    -webkit-transition: all 0.3s ease-in-out;
-    transition: all 0.3s ease-in-out;
-    background-color: white;
+/* Every line is 20 units long and drawn from the right; the first dash value is the part you see */
+.hamburger path {
+    stroke-dasharray: 20 40;
+    transform-origin: 12px 12px;
+    transition: transform 0.3s ease-in-out, stroke-dasharray 0.3s ease-in-out, opacity 0.3s ease-in-out;
 }
 
-.logo-white {
+.hamburger .line-middle {
+    stroke-dasharray: 14 40;
+}
+
+.hamburger .line-bottom {
+    stroke-dasharray: 8 40;
+}
+
+/* Open menu: the top and bottom lines cross into an X */
+.hamburger.active .line-top {
+    transform: rotate(45deg) translateY(7px);
+}
+
+.hamburger.active .line-middle {
+    opacity: 0;
+}
+
+.hamburger.active .line-bottom {
+    stroke-dasharray: 20 40;
+    transform: rotate(-45deg) translateY(-7px);
+}
+
+.logo-mark {
     width: 80px;
 }
 
-.logo-blue {
-    width: 80px;
-    display: none;
+.logo-base {
+    fill: white;
+}
+
+/* Hover: blue runs through the letters, from the foot of the F to the middle of the G */
+.logo-fill {
+    fill: none;
+    stroke: var(--secondary-color-on-dark);
+    stroke-width: 10;
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.9s ease-in-out;
+}
+
+/* The short bar of the F fills as the blue passes it, and empties last on the way back */
+.logo-fill--bar {
+    transition-duration: 0.2s;
+    transition-delay: 0.6s;
+}
+
+.logo:hover .logo-fill,
+.logo:focus-visible .logo-fill {
+    stroke-dashoffset: 0;
+}
+
+.logo:hover .logo-fill--bar,
+.logo:focus-visible .logo-fill--bar {
+    transition-delay: 0.2s;
 }
 
 .nav-menu {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-left: auto;
 }
   
 .nav-item {
@@ -306,10 +466,10 @@ nav a {
 }
 
 .intro-text {
-    background-color: #0A192F;
+    background-color: var(--block-color);
     color: white;
     padding: 5.5rem;
-    border: 3px solid #0A192F;
+    border: 3px solid var(--border-color);
     margin: 0;
     display: flex;
     flex-direction: column;
@@ -319,7 +479,10 @@ nav a {
 .hero img {
     height: 100%;
     width: 100%;
-    border: 3px solid #0A192F;
+    display: block;
+    object-fit: cover;              /* crops the sides instead of stretching the photo */
+    background-color: var(--photo-color);
+    border: 3px solid var(--border-color);
     border-radius: 0 16px 16px 0;
 }
 
@@ -334,18 +497,18 @@ nav a {
 }
 
 #about h2 {
-    color: #EDF4FF;
-    background-color: #0A192F;
+    color: var(--on-block-color);
+    background-color: var(--block-color);
     padding: 2.5rem 5.5rem;
-    border: 3px solid #0A192F;
+    border: 3px solid var(--border-color);
     border-radius: 16px 16px 0 0
 }
 
 .about-text {
     padding: 2.5rem 5.5rem;
-    border: 3px solid #0A192F;
+    border: 3px solid var(--border-color);
     margin-top: -3px;
-    background-color: #EDF4FF;
+    background-color: var(--panel-color);
     border-radius: 0 0 16px 16px
 }
 
@@ -360,10 +523,10 @@ nav a {
 }
 
 #experience h2 {
-    color: #EDF4FF;
+    color: var(--on-block-color);
     padding: 2.5rem 5.5rem;
-    border: 3px solid #0A192F;
-    background-color: #0A192F;
+    border: 3px solid var(--border-color);
+    background-color: var(--block-color);
     border-radius: 16px 16px 0 0
 }
 
@@ -377,8 +540,8 @@ nav a {
     flex-direction: column;
     gap: 2rem;
     padding: 2.5rem 5.5rem;
-    border: 3px solid;
-    background-color: #EDF4FF;
+    border: 3px solid var(--border-color);
+    background-color: var(--panel-color);
     border-radius: 0 0 16px 16px
 }
 
@@ -390,17 +553,17 @@ nav a {
     z-index: 1;
     padding: 8px 0;                 /* side padding is on the list, see below */
     border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--glass-border);
     background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 60%),
-        rgba(255, 255, 255, 0.45);
+        linear-gradient(180deg, var(--glass-shine) 0%, rgba(255, 255, 255, 0) 60%),
+        var(--glass-color);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
     backdrop-filter: blur(20px) saturate(180%);
     box-shadow:
-        inset 0 1px 0 #fff,
-        inset 0 -1px 0 rgba(10, 25, 47, 0.06),
-        0 10px 28px rgba(10, 25, 47, 0.12),
-        0 -12px 0 8px #EDF4FF;      /* hides text in the gap under the header */
+        inset 0 1px 0 var(--glass-edge-top),
+        inset 0 -1px 0 var(--glass-edge-bottom),
+        0 10px 28px var(--glass-shadow),
+        0 -12px 0 8px var(--panel-color);      /* hides text in the gap under the header */
     overflow-x: auto;
     scrollbar-width: none;
 }
@@ -412,7 +575,7 @@ nav a {
 /* The side padding sits on the list, so the last tab keeps its 8px gap when scrolled */
 .wrapper .wrapper_left ul {
     display: flex;
-    gap: 4px;
+    gap: 8px;
     width: max-content;
     min-width: 100%;
     padding: 0 8px;
@@ -433,7 +596,7 @@ nav a {
 }
 
 .wrapper .wrapper_left ul li:hover {
-    background: rgba(255, 255, 255, 0.6);
+    background: var(--glass-hover);
 }
 
 .wrapper .wrapper_left ul li.active {
@@ -476,17 +639,17 @@ nav a {
 }
 
 #work h2 {
-    color: #EDF4FF;
+    color: var(--on-block-color);
     padding: 2.5rem 5.5rem;
     display: flex;
-    border: 3px solid #0A192F;
-    background-color: #0A192F;
+    border: 3px solid var(--border-color);
+    background-color: var(--block-color);
     border-radius: 16px 16px 0 0
 }
 
 #work h3 {
     font-family: "Exo", sans-serif;
-    color: var(--secondary-color);
+    color: var(--link-color);
     text-transform: uppercase;
     font-size: 2.441rem;
     font-weight: 700;
@@ -497,13 +660,14 @@ nav a {
     padding-bottom: 1.7rem;
 }
 
+/* The hover cards keep their colours in dark mode, so their text stays navy */
 #work a:hover {
     font-weight: 400;
-    color: #0A192F;
+    color: var(--primary-color);
 }
 
 #work .row:hover h3 {
-    color: #0A192F;
+    color: var(--primary-color);
 }
 
 #work a.project1:hover {
@@ -537,8 +701,8 @@ nav a {
     display: flex;
     align-items: center;
     padding: 1.5rem 5.5rem;
-    border: 3px solid #0A192F;
-    background-color: #EDF4FF;
+    border: 3px solid var(--border-color);
+    background-color: var(--panel-color);
     margin-top: -3px;
 }
 
@@ -566,7 +730,7 @@ footer {
 footer p {
     text-transform: uppercase;
     padding: 1.5rem 5.5rem;
-    border: 3px solid #0A192F;
+    border: 3px solid var(--border-color);
     margin-top: -3px;
     width: 100%;
     text-align: center;
@@ -578,7 +742,7 @@ footer p {
     width: 100%;
     flex-direction: column;
     align-items: center;
-    background-color: #0A192F;
+    background-color: var(--block-color);
     color: white;
     border-radius: 16px 16px 0 0;
 }
@@ -586,13 +750,15 @@ footer p {
 #contact .col-left {
     width: 100%;
     padding: 5.5rem;
+    border: solid transparent;    /* see-through, so the rounded corners of #contact stay clean */
+    border-width: 0 3px;          /* lines the text up with the logo and the section titles */
 }
 
 #contact .col-right {
     padding: 2.5rem 5.5rem;
-    background-color: #EDF4FF;
+    background-color: var(--panel-color);
     width: 100%;
-    border: 3px solid #0A192F;
+    border: 3px solid var(--border-color);
     margin-top: -3px;
 }
 
@@ -606,13 +772,17 @@ footer p {
 }
 
 #contact .col-right a {
-    color: #0A192F;
+    color: var(--text-color);
 }
 
 #contact a:hover {
-    color: var(--secondary-color);
+    color: var(--link-color);
     font-weight: 600;
     transition: none;
+}
+
+#contact .btn:hover {
+    color: var(--secondary-color);
 }
 
 
@@ -673,12 +843,12 @@ footer p {
 
     /* Mobile menu drops down out of the nav bar and rolls back up on close */
     .nav-menu {
-        position: fixed;
-        left: 5%;
-        top: calc(var(--bar-top, 116px) - 24px);
+        position: absolute;          /* hangs on the header, so the two always move together */
+        left: -3px;                  /* covers the header's 3px border */
+        right: -3px;
+        top: calc(100% - 13px);      /* starts above the header's rounded corners */
         flex-direction: column;
-        background-color: #0A192F;
-        width: 90%;
+        background-color: var(--block-color);
         border-radius: 0 0 16px 16px;
         clip-path: inset(0 0 100% 0);
         visibility: hidden;
@@ -695,24 +865,16 @@ footer p {
         margin: 2rem 0;
     }
 
+    .theme-toggle {
+        margin: -12px 0 -12px auto;
+    }
+
     .hamburger {
-        display: block;
-        cursor: pointer;
-    }
-
-    .hamburger.active .bar:nth-child(2) {
-        opacity: 0;
-    }
-
-    .hamburger.active .bar:nth-child(1) {
-        transform: translateY(8px) rotate(45deg);
-    }
-
-    .hamburger.active .bar:nth-child(3) {
-        transform: translateY(-8px) rotate(-45deg);
+        display: flex;
+        margin: -12px -12px -12px 0;
     }
     
-    .logo-white {
+    .logo-mark {
         width: 50px;
     }
     
@@ -837,9 +999,9 @@ footer p {
         justify-content: space-between;
     }
 
-    #contact ul li {
+    /*#contact ul li {
         margin: 0 20px;
-    }
+    }*/
 
     #contact .col-left {
         padding: 1.5rem;
@@ -902,16 +1064,17 @@ footer p {
 
     /* Mobile menu drops down out of the nav bar and rolls back up on close */
     .nav-menu {
-        position: fixed;
-        left: 5%;
-        top: calc(var(--bar-top, 116px) - 24px);
+        position: absolute;          /* hangs on the header, so the two always move together */
+        left: -3px;                  /* covers the header's 3px border */
+        right: -3px;
+        top: calc(100% - 13px);      /* starts above the header's rounded corners */
         flex-direction: column;
-        background-color: #0A192F;
-        width: 90%;
+        background-color: var(--block-color);
         border-radius: 0 0 16px 16px;
         clip-path: inset(0 0 100% 0);
         visibility: hidden;
         transition: clip-path 0.35s ease, visibility 0s linear 0.35s;
+        padding: 8px
     }
 
     .nav-menu.active {
@@ -921,33 +1084,19 @@ footer p {
     }
 
     .nav-item {
-        margin: 2rem 0;
+        margin: 1.5rem 0;
+    }
+
+    .theme-toggle {
+        margin: -12px 0 -12px auto;
     }
 
     .hamburger {
-        display: block;
-        cursor: pointer;
-    }
-
-    .bar {
-        width: 40px;
-        height: 3px;
-        margin: 7px auto;
-    }
-
-    .hamburger.active .bar:nth-child(2) {
-        opacity: 0;
-    }
-
-    .hamburger.active .bar:nth-child(1) {
-        transform: translateY(9px) rotate(45deg);
-    }
-
-    .hamburger.active .bar:nth-child(3) {
-        transform: translateY(-11px) rotate(-45deg);
+        display: flex;
+        margin: -12px -12px -12px 0;
     }
     
-    .logo-white {
+    .logo-mark {
         width: 60px;
     }
     
@@ -1142,15 +1291,6 @@ footer p {
 
 /* ===== Accessibility & refresh fixes (2026) ===== */
 
-/* Hamburger is now a real <button> */
-.hamburger {
-    background: none;
-    border: 0;
-    padding: 0;
-    color: inherit;
-    font: inherit;
-}
-
 /* Social links list */
 #contact ul.social {
     list-style: none;
@@ -1167,7 +1307,7 @@ footer p {
 a:focus-visible,
 button:focus-visible,
 [role="tab"]:focus-visible {
-    outline: 3px solid var(--secondary-color);
+    outline: 3px solid var(--link-color);
     outline-offset: 3px;
 }
 
@@ -1219,5 +1359,6 @@ header button:focus-visible,
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
     }
 }

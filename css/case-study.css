@@ -1,17 +1,64 @@
 /* =========================================================
    Case study pages — shared styles
    Used with css/styles.css (header, footer, base reset).
-   Per-project accent: set --cs-accent on .cs-page.
+   Per-project accent: set --cs-accent (white text on it) and
+   --cs-accent-text (accent as text and lines) on .cs-page.
    ========================================================= */
 
 .cs-page {
-    --cs-accent: #AE1022;          /* Gilles Kaufmann crimson */
+    --cs-accent: #AE1022;          /* Gilles Kaufmann crimson, as background */
+    --cs-accent-text: #AE1022;     /* the same, as text, lines and outlines */
     --cs-ink: #1A1A1A;
     --cs-muted: #555555;           /* 7.0:1 on white, 6.4:1 on --cs-surface */
+    --cs-lede: #333;
+    --cs-old: #6B6B6B;             /* "then" list and old numbers */
+    --cs-on-ink: #fff;             /* text on an --cs-ink button */
     --cs-surface: #F4F2EF;         /* warm concrete grey */
+    --cs-card: #fff;               /* white cards */
     --cs-line: #DDD9D3;
+    --cs-line-strong: #C9C4BC;
+    --cs-line-dashed: #B8B2A8;
+    --cs-swatch-ring: transparent;
     --cs-radius: 12px;
     --cs-gap: clamp(64px, 9vw, 128px);
+    --cs-side: calc(5.5rem + 3px);  /* side padding and border of the header, so the page lines up with the logo */
+
+    /* Glass index bar (tablet and phone) */
+    --cs-glass: rgba(244, 242, 239, 0.62);         /* --cs-surface, see-through */
+    --cs-glass-shine: rgba(255, 255, 255, 0.55);
+    --cs-glass-border: rgba(255, 255, 255, 0.7);
+    --cs-glass-edge-top: rgba(255, 255, 255, 0.9);
+    --cs-glass-edge-bottom: rgba(26, 26, 26, 0.06);
+    --cs-glass-shadow: rgba(26, 26, 26, 0.10);
+    --cs-glass-hover: rgba(255, 255, 255, 0.5);
+    --cs-glass-active: rgba(255, 255, 255, 0.85);
+}
+
+/* Dark mode: same navy page as the rest of the site. Screenshots stay as they are. */
+@media screen {
+    [data-theme="dark"] .cs-page {
+        --cs-accent-text: #FF8A94;
+        --cs-ink: #E6EEFA;
+        --cs-muted: #A9B8CC;
+        --cs-lede: #CBD6E6;
+        --cs-old: #A9B8CC;
+        --cs-on-ink: #0A192F;
+        --cs-surface: #112240;
+        --cs-card: #0A192F;
+        --cs-line: #2A4163;
+        --cs-line-strong: #456189;
+        --cs-line-dashed: #5B7599;
+        --cs-swatch-ring: #456189;
+
+        --cs-glass: rgba(29, 53, 87, 0.94);        /* less see-through: light screenshots pass under it */
+        --cs-glass-shine: rgba(255, 255, 255, 0.04);
+        --cs-glass-border: rgba(255, 255, 255, 0.14);
+        --cs-glass-edge-top: rgba(255, 255, 255, 0.12);
+        --cs-glass-edge-bottom: rgba(0, 0, 0, 0.2);
+        --cs-glass-shadow: rgba(0, 0, 0, 0.35);
+        --cs-glass-hover: rgba(255, 255, 255, 0.08);
+        --cs-glass-active: rgba(10, 25, 47, 0.7);
+    }
 }
 
 /* The base stylesheet animates everything; case studies stay still. */
@@ -21,7 +68,7 @@
     font-family: "Exo", sans-serif;
     color: var(--cs-ink);
     font-size: 1.125rem;              /* 18px */
-    padding-bottom: var(--cs-gap);
+    padding: 0 var(--cs-side) var(--cs-gap);
 }
 
 .cs h1, .cs h2, .cs h3, .cs h4 {
@@ -32,17 +79,17 @@
 
 .cs p { line-height: 1.6; margin-bottom: 1rem; }
 
-.cs a { color: var(--cs-accent); text-decoration: underline; text-underline-offset: 3px; }
+.cs a { color: var(--cs-accent-text); text-decoration: underline; text-underline-offset: 3px; }
 .cs a:hover { color: var(--cs-ink); font-weight: inherit; }
 
 .cs :focus-visible,
 .cs-skip:focus-visible {
-    outline: 3px solid var(--cs-accent);
+    outline: 3px solid var(--cs-accent-text);
     outline-offset: 3px;
     border-radius: 4px;
 }
 
-.hl { color: var(--cs-accent); font-weight: 700; }
+.hl { color: var(--cs-accent-text); font-weight: 700; }
 
 /* Skip link */
 .cs-skip {
@@ -50,7 +97,7 @@
     left: 16px;
     top: -100px;
     z-index: 10;
-    background: #fff;
+    background: var(--cs-card);
     color: var(--cs-ink);
     padding: 12px 16px;
     border-radius: 8px;
@@ -95,8 +142,7 @@
 
 .cs-lede {
     font-size: clamp(1.125rem, 1.6vw, 1.375rem);
-    max-width: 60ch;
-    color: #333;
+    color: var(--cs-lede);
 }
 
 /* ---------- Before/after compare ---------- */
@@ -163,7 +209,7 @@
     cursor: ew-resize;
 }
 .cs-compare.is-ready .cs-compare__stage:focus-within {
-    outline: 3px solid var(--cs-accent);
+    outline: 3px solid var(--cs-accent-text);
     outline-offset: 3px;
 }
 
@@ -176,7 +222,7 @@
     font-weight: 700;
     pointer-events: none;
 }
-.cs-compare__tag--before { left: 16px; background: #fff; color: var(--cs-ink); box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+.cs-compare__tag--before { left: 16px; background: #fff; color: #1A1A1A; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
 .cs-compare__tag--after { right: 16px; background: var(--cs-accent); color: #fff; }
 
 .cs figcaption {
@@ -245,21 +291,12 @@
 }
 .cs-index a:hover { color: var(--cs-ink); }
 .cs-index a[aria-current="true"] {
-    color: var(--cs-accent);
-    border-left-color: var(--cs-accent);
+    color: var(--cs-accent-text);
+    border-left-color: var(--cs-accent-text);
     font-weight: 700;
 }
 
 .cs-content { min-width: 0; }
-
-/* Reading column vs. wide proof */
-.cs-content > section > p,
-.cs-content > section > ul:not(.cs-chips):not(.cs-kpis),
-.cs-content > section > h3,
-.cs-decision > h3,
-.cs-decision > p,
-.cs-decision > h4,
-.cs-pwy { max-width: 68ch; }
 
 .cs-section { margin-bottom: var(--cs-gap); scroll-margin-top: calc(var(--bar-top, 116px) + 16px); }
 
@@ -288,7 +325,7 @@
     padding: 28px;
     background: var(--cs-surface);
 }
-.cs-card--now { background: #fff; border: 2px solid var(--cs-accent); }
+.cs-card--now { background: var(--cs-card); border: 2px solid var(--cs-accent-text); }
 .cs-card h3 {
     font-size: 0.8125rem;
     font-weight: 700;
@@ -297,14 +334,14 @@
     color: var(--cs-muted);
     margin-bottom: 12px;
 }
-.cs-card--now h3 { color: var(--cs-accent); }
+.cs-card--now h3 { color: var(--cs-accent-text); }
 .cs-card ul li {
     font-size: 1.25rem;
     font-weight: 700;
     padding: 8px 0;
     list-style: none;
 }
-.cs-card--then ul li { color: #6B6B6B; text-decoration: line-through; text-decoration-thickness: 1px; }
+.cs-card--then ul li { color: var(--cs-old); text-decoration: line-through; text-decoration-thickness: 1px; }
 .cs-card--then ul li:not(:first-child) { text-decoration: none; }
 .cs-card__note { font-size: 0.875rem; color: var(--cs-muted); margin: 12px 0 0; }
 
@@ -312,7 +349,7 @@
 .cs-quote {
     margin: 8px 0 24px;
     padding-left: 24px;
-    border-left: 4px solid var(--cs-accent);
+    border-left: 4px solid var(--cs-accent-text);
 }
 .cs-quote p {
     font-size: clamp(2rem, 4.5vw, 3.25rem);
@@ -340,7 +377,7 @@
 .cs-decision__num {
     font-size: 1rem;
     font-weight: 900;
-    color: var(--cs-accent);
+    color: var(--cs-accent-text);
     letter-spacing: 0.04em;
     margin-bottom: 4px;
 }
@@ -383,8 +420,8 @@
 .cs-sitemap ul { display: grid; gap: 12px; }
 .cs-sitemap li {
     list-style: none;
-    background: #fff;
-    border: 2px solid #C9C4BC;
+    background: var(--cs-card);
+    border: 2px solid var(--cs-line-strong);
     border-radius: 8px;
     padding: 12px 16px;
     font-weight: 700;
@@ -396,15 +433,14 @@
     color: var(--cs-muted);
     margin-top: 4px;
 }
-.cs-sitemap__col--new li { border-color: var(--cs-accent); }
+.cs-sitemap__col--new li { border-color: var(--cs-accent-text); }
 
 /* Aside */
 .cs-aside {
     margin-top: 32px;
     padding: 24px 28px;
     border-radius: var(--cs-radius);
-    border: 1px dashed #B8B2A8;
-    max-width: 68ch;
+    border: 1px dashed var(--cs-line-dashed);
 }
 .cs-aside__title {
     font-size: 0.8125rem;
@@ -444,7 +480,7 @@
 }
 .cs-steps span {
     display: block;
-    color: var(--cs-accent);
+    color: var(--cs-accent-text);
     font-weight: 900;
     font-size: 1.5rem;
     margin-bottom: 4px;
@@ -486,7 +522,7 @@
 }
 .cs-swatches li { list-style: none; font-size: 0.875rem; color: var(--cs-muted); line-height: 1.5; }
 .cs-swatches strong { display: block; color: var(--cs-ink); font-size: 1rem; margin-top: 12px; }
-.cs-swatch { display: block; height: 120px; border-radius: var(--cs-radius); }
+.cs-swatch { display: block; height: 120px; border-radius: var(--cs-radius); box-shadow: 0 0 0 1px var(--cs-swatch-ring); }
 .cs-swatch--light { border: 1px solid var(--cs-line); }
 
 .cs-stats { display: flex; gap: 64px; margin-top: 40px; flex-wrap: wrap; }
@@ -496,9 +532,9 @@
     font-size: clamp(2.5rem, 5vw, 3.5rem);
     font-weight: 900;
     line-height: 1.1;
-    color: var(--cs-accent);
+    color: var(--cs-accent-text);
 }
-.cs-stat--old { color: #6B6B6B; }
+.cs-stat--old { color: var(--cs-old); }
 
 /* ---------- 5 Build ---------- */
 .cs-placeholder-box {
@@ -506,7 +542,7 @@
     place-items: center;
     aspect-ratio: 16 / 7;
     border-radius: var(--cs-radius);
-    border: 2px dashed #B8B2A8;
+    border: 2px dashed var(--cs-line-dashed);
     background: var(--cs-surface);
     color: var(--cs-muted);
     font-weight: 600;
@@ -524,8 +560,8 @@
     top: 4px;
     width: 18px;
     height: 10px;
-    border-left: 3px solid var(--cs-accent);
-    border-bottom: 3px solid var(--cs-accent);
+    border-left: 3px solid var(--cs-accent-text);
+    border-bottom: 3px solid var(--cs-accent-text);
     transform: rotate(-45deg);
 }
 
@@ -547,7 +583,7 @@
     list-style: none;
     padding: 24px;
     border-radius: var(--cs-radius);
-    border: 2px dashed #B8B2A8;
+    border: 2px dashed var(--cs-line-dashed);
 }
 .cs-kpi__value { display: block; font-size: 2.5rem; font-weight: 900; color: var(--cs-muted); }
 .cs-kpi__label { display: block; margin-top: 8px; font-size: 0.9375rem; color: var(--cs-muted); line-height: 1.4; }
@@ -555,7 +591,7 @@
 /* ---------- 7 Reflection ---------- */
 .cs-list { margin: 0 0 24px 1.25rem; }
 .cs-list li { list-style: disc; line-height: 1.6; margin-bottom: 12px; }
-.cs-list li::marker { color: var(--cs-accent); }
+.cs-list li::marker { color: var(--cs-accent-text); }
 
 /* ---------- 8 Sign-off ---------- */
 .cs-signoff {
@@ -577,14 +613,15 @@
     padding: 16px 28px;
     border-radius: 999px;
     background: var(--cs-ink);
-    color: #fff !important;
+    color: var(--cs-on-ink) !important;
     text-decoration: none !important;
     font-weight: 700;
 }
-.cs-next:hover { background: var(--cs-accent); }
+.cs-next:hover { background: var(--cs-accent); color: #fff !important; }
 
 /* ---------- Responsive ---------- */
 @media screen and (max-width: 1199px) {
+    .cs-page { --cs-side: calc(3.5rem + 3px); }
     .cs-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
     /* Index becomes a "liquid glass" bar that sticks under the site header.
        --bar-top is set by script.js from the header's real height. */
@@ -594,17 +631,17 @@
         margin: 0 0 40px;
         padding: 8px 0;                            /* side padding is on the list, see below */
         border-radius: 12px;
-        border: 1px solid rgba(255, 255, 255, 0.7);
+        border: 1px solid var(--cs-glass-border);
         background:
-            linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 60%),
-            rgba(244, 242, 239, 0.62);             /* --cs-surface, see-through */
+            linear-gradient(180deg, var(--cs-glass-shine) 0%, rgba(255, 255, 255, 0) 60%),
+            var(--cs-glass);
         -webkit-backdrop-filter: blur(20px) saturate(180%);
         backdrop-filter: blur(20px) saturate(180%);
         box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.9),    /* top light edge */
-            inset 0 -1px 0 rgba(26, 26, 26, 0.06),
-            0 10px 28px rgba(26, 26, 26, 0.10),
-            0 -12px 0 8px #fff;                    /* hides text in the gap under the header */
+            inset 0 1px 0 var(--cs-glass-edge-top),    /* top light edge */
+            inset 0 -1px 0 var(--cs-glass-edge-bottom),
+            0 10px 28px var(--cs-glass-shadow),
+            0 -12px 0 8px var(--page-color);                    /* hides text in the gap under the header */
         overflow-x: auto;
         scrollbar-width: none;
     }
@@ -613,7 +650,7 @@
     /* The side padding sits on the list, so the last link keeps its 8px gap when scrolled */
     .cs-index ol {
         display: flex;
-        gap: 4px;
+        gap: 8px;
         width: max-content;
         min-width: 100%;
         padding: 0 8px;
@@ -627,16 +664,21 @@
         border-radius: 8px;
         color: var(--cs-muted);
     }
-    .cs-index a:hover { color: var(--cs-ink); background: rgba(255, 255, 255, 0.5); }
+    .cs-index a:hover { color: var(--cs-ink); background: var(--cs-glass-hover); }
     .cs-index a[aria-current="true"] {
-        color: var(--cs-accent);
-        background: rgba(255, 255, 255, 0.85);
+        color: var(--cs-accent-text);
+        background: var(--cs-glass-active);
     }
     .cs-index a:focus-visible { outline-offset: -3px; }
     .cs-section { scroll-margin-top: calc(var(--bar-top, 110px) + 72px); }
     .cs-facts dl { grid-template-columns: repeat(3, 1fr); }
     .cs-facts dl > div:nth-child(4) { padding-left: 0; border-left: 0; }
     .cs-facts dl > div:nth-child(n+4) { border-top: 1px solid var(--cs-line); }
+}
+
+/* Same step as the header padding in styles.css */
+@media screen and (max-width: 991px) {
+    .cs-page { --cs-side: calc(1.5rem + 3px); }
 }
 
 @media screen and (max-width: 768px) {

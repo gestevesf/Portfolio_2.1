@@ -75,6 +75,38 @@ hamburger.addEventListener('click', () => setMenu(!navMenu.classList.contains('a
 document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', () => setMenu(false)));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
+/* DARK MODE: the script in the <head> sets the theme before the page draws; this runs the button */
+const themeToggle = document.querySelector('.theme-toggle');
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+function savedTheme() {
+  try { return localStorage.getItem('portfolio-theme'); } catch (e) { return null; }
+}
+
+function setTheme(theme) {
+  const root = document.documentElement;
+  root.classList.add('theme-switching');
+  root.dataset.theme = theme;
+  themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+  root.getBoundingClientRect();       // apply the colours before transitions come back
+  root.classList.remove('theme-switching');
+}
+
+// The visitor's own choice wins; without one, follow the system
+function syncTheme() {
+  setTheme(savedTheme() || (systemDark.matches ? 'dark' : 'light'));
+}
+syncTheme();
+systemDark.addEventListener('change', syncTheme);
+// Going back can show a stored copy of the page with the old theme
+window.addEventListener('pageshow', e => { if (e.persisted) syncTheme(); });
+
+themeToggle.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('portfolio-theme', theme); } catch (e) { /* private mode: the choice lasts for this page */ }
+  setTheme(theme);
+});
+
 /* FOOTER YEAR */
 document.getElementById('year').textContent = new Date().getFullYear();
 
